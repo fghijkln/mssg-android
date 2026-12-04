@@ -65,7 +65,10 @@ android {
 
     buildTypes {
         release {
-            minifyEnabled false
+            // R8：代码收缩/混淆/优化（F-Droid 评审要求）；规则见 proguard-rules.pro，
+            // 重点是保住 ApiBridge 与 Chaquopy 的反射桥接，改完必须真机实测 release 包。
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig signingConfigs.release
         }
         debug {
